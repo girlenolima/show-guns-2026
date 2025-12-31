@@ -1,0 +1,210 @@
+:root {
+    --sky-top: #2c3e50;
+    --sky-bottom: #fd746c;
+    --road-color: #333;
+    
+    /* CORES DA GUANABARA */
+    --gua-blue-dark: #003366; /* Azul Marinho Profundo */
+    --gua-blue-light: #0056b3; /* Azul um pouco mais claro para degradê */
+    --gua-white: #ffffff;
+    --gua-gold: #d4af37;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    overflow: hidden;
+    background: #000;
+    font-family: 'Roboto', sans-serif;
+}
+
+.scene {
+    position: relative;
+    width: 100vw; height: 100vh;
+    overflow: hidden;
+    display: flex; justify-content: center; align-items: flex-end;
+}
+
+/* --- CÉU (Inalterado) --- */
+.sky {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    background: linear-gradient(to bottom, var(--sky-top), var(--sky-bottom));
+    z-index: 1;
+}
+.sun {
+    position: absolute; bottom: 45%; left: 50%; transform: translateX(-50%);
+    width: 120px; height: 120px; background: #ffbe76; border-radius: 50%;
+    box-shadow: 0 0 50px #ffbe76, inset 0 0 20px #ffffcc;
+}
+.cloud {
+    position: absolute; background: rgba(255,255,255,0.1); border-radius: 50px;
+    animation: moveClouds 20s linear infinite;
+}
+.c1 { width: 200px; height: 60px; top: 20%; left: -200px; }
+.c2 { width: 300px; height: 80px; top: 10%; left: -300px; animation-delay: 5s; opacity: 0.05;}
+@keyframes moveClouds { 100% { left: 100vw; } }
+
+/* --- ESTRADA (Inalterado) --- */
+.road {
+    position: absolute; bottom: 0; width: 100%; height: 30vh;
+    background: var(--road-color); border-top: 4px solid #555; z-index: 2;
+    box-shadow: inset 0 20px 50px rgba(0,0,0,0.5);
+}
+.road-stripes {
+    position: absolute; top: 50%; left: 0; width: 200%; height: 8px;
+    background: repeating-linear-gradient(90deg, #e0e0e0, #e0e0e0 40px, transparent 40px, transparent 120px);
+    animation: moveRoad 0.8s linear infinite; box-shadow: 0 0 5px rgba(0,0,0,0.5);
+}
+@keyframes moveRoad { 0% { transform: translateX(0); } 100% { transform: translateX(-120px); } }
+
+/* =========================================
+   O NOVO ÔNIBUS GUANABARA
+========================================= */
+.bus-container {
+    position: relative; bottom: 12vh; width: 620px; height: 210px; z-index: 10;
+    animation: busBounce 0.55s ease-in-out infinite alternate;
+}
+
+.bus-body {
+    width: 100%; height: 165px;
+    /* Pintura Azul Guanabara */
+    background: linear-gradient(to bottom, var(--gua-blue-light), var(--gua-blue-dark));
+    border-radius: 15px 80px 20px 15px; /* Frente mais arredondada */
+    position: relative;
+    box-shadow: 10px 10px 25px rgba(0,0,0,0.6);
+    overflow: hidden; /* Importante para as faixas não vazarem */
+    border-right: 4px solid var(--gua-blue-dark);
+}
+
+/* AS FAIXAS BRANCAS DA GUANABARA (Usando pseudo-elementos) */
+.bus-body::before {
+    content: ''; position: absolute; bottom: 15px; left: -10%; width: 110%; height: 40px;
+    background: var(--gua-white);
+    transform: skewX(-20deg); /* Inclina a faixa */
+    z-index: 1;
+}
+.bus-body::after {
+    content: ''; position: absolute; bottom: 0; left: 0; width: 100%; height: 20px;
+    background: var(--gua-gold); z-index: 1; border-top: 2px solid var(--gua-white);
+}
+
+/* Logo na lateral */
+.brand-logo {
+    position: absolute; top: 50%; left: 50px;
+    font-family: 'Montserrat', sans-serif; font-weight: 800;
+    font-size: 28px; color: var(--gua-white);
+    font-style: italic; letter-spacing: 1px; z-index: 5;
+    text-shadow: 2px 2px 0px var(--gua-blue-dark);
+    opacity: 0.9;
+}
+
+.bus-top {
+    height: 24px; background: #111;
+    margin: 8px 100px 0 30px; /* Margem direita maior para o parabrisa */
+    border-radius: 4px; display: flex; align-items: center; justify-content: center;
+    border: 1px solid #333; overflow: hidden; position: relative; z-index: 6;
+}
+
+.destination-text {
+    color: var(--gua-gold); font-size: 12px; font-family: monospace;
+    font-weight: bold; text-shadow: 0 0 5px var(--gua-gold);
+    white-space: nowrap;
+}
+
+/* --- ÁREA DAS CABINES --- */
+.cabin-area {
+    display: flex; height: 70px; margin-top: 15px;
+    position: relative; z-index: 6; /* Fica acima das faixas brancas */
+}
+
+.windows-passengers {
+    display: flex; gap: 8px; padding-left: 25px;
+}
+
+.window.p-win {
+    width: 75px; height: 100%;
+    border: 3px solid var(--gua-blue-dark);
+    border-radius: 8px; overflow: hidden; background: #000;
+    box-shadow: inset 0 0 10px rgba(0,0,0,0.5);
+}
+
+.window.p-win img {
+    width: 100%; height: 100%; object-fit: cover;
+    /* Filtro azulado para parecer vidro de ônibus */
+    filter: contrast(1.1) brightness(0.9) sepia(0.1) hue-rotate(180deg) saturate(1.5);
+}
+
+/* --- A NOVA FRENTE E PARABRISA DO AXL --- */
+.front-cabin {
+    flex-grow: 1; position: relative;
+    margin-left: 10px; margin-right: 5px;
+}
+
+.windshield.driver-win {
+    width: 140px; height: 85px; /* Maior que as outras janelas */
+    /* O formato inclinado do parabrisa */
+    border-radius: 10px 60px 10px 15px;
+    border: 4px solid var(--gua-blue-dark);
+    overflow: hidden; position: relative;
+    top: -10px; /* Sobe um pouco para alinhar o topo */
+    background: linear-gradient(to bottom right, #1a2a3a, #000);
+    /* Efeito de reflexo no vidro */
+    box-shadow: inset 10px 10px 20px rgba(255,255,255,0.1), 0 5px 10px rgba(0,0,0,0.3);
+}
+
+/* Axl dentro do parabrisa */
+.driver-img {
+    width: 100%; height: 100%; object-fit: cover;
+    object-position: top center; /* Foca no rosto dele */
+    filter: brightness(0.8) contrast(1.2);
+    transform: scale(1.1); /* Um leve zoom para preencher bem */
+}
+
+/* Rodas (Estilo mais premium) */
+.wheel {
+    position: absolute; bottom: 0; width: 75px; height: 75px;
+    background: #111; border-radius: 50%; border: 3px solid #222;
+    animation: spin 0.4s linear infinite; z-index: 11;
+    box-shadow: 0 5px 10px rgba(0,0,0,0.5);
+}
+.wheel .hub {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    width: 45px; height: 45px; background: #ccc; /* Calota prata */
+    border-radius: 50%; border: 2px solid #999;
+    background-image: radial-gradient(circle at center, #777 3px, transparent 4px);
+    background-size: 15px 15px;
+}
+.wheel-back { left: 80px; }
+.wheel-front { right: 90px; }
+
+.shadow {
+    position: absolute; bottom: 18px; left: 40px; width: 85%; height: 18px;
+    background: rgba(0,0,0,0.7); border-radius: 50%; z-index: -1; filter: blur(8px);
+}
+.lights-back {
+    position: absolute; bottom: 25px; left: 0; width: 6px; height: 30px;
+    background: #d00; box-shadow: 0 0 15px #f00; z-index: 7;
+}
+
+/* --- PLACAS (Inalterado) --- */
+.sign-container { position: absolute; bottom: 32vh; right: -400px; z-index: 5; transform-origin: bottom center; }
+.pole { width: 8px; height: 120px; background: #444; margin-left: 60px; border-right: 2px solid #222; }
+.board { background: #007934; color: white; padding: 12px 25px; border: 3px solid #fff; border-radius: 6px; text-align: center; box-shadow: 5px 5px 15px rgba(0,0,0,0.4); min-width: 220px; }
+.board h2 { font-size: 26px; margin: 4px 0; font-family: 'Road Rage', cursive; letter-spacing: 2px;}
+.board span { font-size: 12px; font-weight: lighter; text-transform: uppercase;}
+.br-icon { display: inline-block; background: white; color: black; padding: 1px 6px; border-radius: 4px; font-weight: 900 !important; margin-top: 4px; border: 2px solid black; }
+.board.arrival { background: #004a99; }
+
+/* --- KEYFRAMES (Inalterado) --- */
+@keyframes spin { 100% { transform: rotate(360deg); } }
+@keyframes busBounce { 0% { transform: translateY(0); } 100% { transform: translateY(-2px); } }
+@keyframes passSign { 0% { right: -300px; } 100% { right: 110vw; } }
+@keyframes textScroll { 0% { transform: translateX(100%); } 100% { transform: translateX(-150%); } }
+
+/* Mobile */
+@media (max-width: 768px) {
+    .bus-container { transform: scale(0.6); bottom: 15vh; transform-origin: bottom center;}
+    .sign-container { transform: scale(0.7); bottom: 35vh; transform-origin: bottom center;}
+    .destination-text { animation: textScroll 3s linear infinite; }
+    .brand-logo { font-size: 20px; left: 30px;}
+}
